@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "somethingsmonstery:block/soothing_lantern"
+    },
+    "lit=true": {
+      "model": "somethingsmonstery:block/soothing_lantern_lit"
+    }
+  }
+}

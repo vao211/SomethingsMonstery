@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "somethingsmonstery",
+	"version": "${version}",
+	"name": "SomethingsMonstery",
+	"description": "Randomly imbues mobs with Elite, Ultra, and Eldritch ranks and special abilities, with advanced ModMenu config.",
+	"authors": [
+		"Vao"
+	],
+	"contact": {},
+	"license": "All-Rights-Reserved",
+	"icon": "assets/somethingsmonstery/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"vao.somethings.SomethingsMonstery"
+		],
+		"client": [
+			"vao.somethings.client.SomethingsMonsteryClient"
+		],
+		"modmenu": [
+			"vao.somethings.client.config.ModMenuIntegration"
+		],
+		"fabric-datagen": [
+			"vao.somethings.client.SomethingsMonsteryDataGenerator"
+		]
+	},
+	"mixins": [
+		"somethingsmonstery.mixins.json",
+		{
+			"config": "somethingsmonstery.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
