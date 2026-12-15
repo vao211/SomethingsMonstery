@@ -136,7 +136,7 @@ public class MonsteryConfigScreen extends Screen {
         addBool("Generic Titles (Rank Only)", () -> draft.genericTitles, v -> draft.genericTitles = v);
         addBool("Turn Off Boss Bars", () -> draft.turnOffBossBars, v -> draft.turnOffBossBars = v);
         addBool("Crosshair Boss Bars", () -> draft.crosshairBossBars, v -> draft.crosshairBossBars = v);
-        addBool("Glowing After Damaged", () -> draft.turnOnGlowingMobs, v -> draft.turnOnGlowingMobs = v);
+        addBool("Always Glowing Mobs", () -> draft.turnOnGlowingMobs, v -> draft.turnOnGlowingMobs = v);
         addBool("Distant Visible Name Tags", () -> draft.distantVisibleNameTags, v -> draft.distantVisibleNameTags = v);
         addBool("Disable Bonus Loot", () -> draft.disableLootDrops, v -> draft.disableLootDrops = v);
         addBool("Loot Only If Killed By Player", () -> draft.onlyDropLootIfKilledByPlayers, v -> draft.onlyDropLootIfKilledByPlayers = v);

@@ -5,8 +5,6 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.boss.ServerBossBar;
 import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.loot.LootTable;
@@ -70,9 +68,6 @@ public abstract class LivingEntityMixin extends Entity {
             if (data.getRank().isEnhanced()) {
                 for (Ability ability : AbilityRegistry.resolve(data.getAbilityIds())) {
                     ability.onDamaged(mob, source, amount, data);
-                }
-                if (ConfigManager.get().turnOnGlowingMobs && !mob.hasStatusEffect(StatusEffects.GLOWING)) {
-                    mob.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 2400));
                 }
             }
         }

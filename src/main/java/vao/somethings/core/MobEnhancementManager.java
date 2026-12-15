@@ -7,6 +7,8 @@ import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.boss.ServerBossBar;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.Angerable;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.Monster;
@@ -178,6 +180,7 @@ public final class MobEnhancementManager {
 
         applyHealthMultiplier(mob, data);
         applyTitleIfNeeded(mob, data);
+        applyGlowingIfEnabled(mob);
         ModAttachments.sync(mob, data);
     }
 
@@ -258,6 +261,16 @@ public final class MobEnhancementManager {
         }
     }
 
+    private static void applyGlowingIfEnabled(MobEntity mob) {
+        if (!ConfigManager.get().turnOnGlowingMobs) {
+            return;
+        }
+        StatusEffectInstance current = mob.getStatusEffect(StatusEffects.GLOWING);
+        if (current == null || current.getDuration() < 40) {
+            mob.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 200, 0, false, false));
+        }
+    }
+
     public static void tickMob(MobEntity mob) {
         if (mob.getWorld().isClient() || !(mob.getWorld() instanceof ServerWorld serverWorld)) {
             return;
@@ -277,9 +290,10 @@ public final class MobEnhancementManager {
             return;
         }
 
-        // Ensure health and title are applied (e.g., if loaded from command or older save)
+        // Ensure health, title, and glowing are applied
         applyHealthMultiplier(mob, data);
         applyTitleIfNeeded(mob, data);
+        applyGlowingIfEnabled(mob);
 
         // Update boss bar
         ModConfig cfg = ConfigManager.get();
